@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Ética en Ciberseguridad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .presentation-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s;
+            background: linear-gradient(145deg, #f0f4f8, #e6e9f0);
+            cursor: pointer;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+        .slide.active .animate-slideInUp { animation: slideInUp 0.6s ease-out forwards; }
+        .slide.active .animate-zoomIn { animation: zoomIn 0.5s ease-out forwards; }
+        .slide.active .delay-100 { animation-delay: 0.1s; }
+        .slide.active .delay-200 { animation-delay: 0.2s; }
+        .slide.active .delay-300 { animation-delay: 0.3s; }
+        .slide.active .delay-400 { animation-delay: 0.4s; }
+        .slide.active .delay-500 { animation-delay: 0.5s; }
+        .card {
+            background-color: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 2rem auto 0;
+            height: 40vh;
+        }
+        h1, h2 { letter-spacing: -0.025em; }
+        .navigation-wrapper {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .nav-btn:hover { 
+            background-color: #0077FF; 
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .fullscreen-btn {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 10;
+        }
+        body:fullscreen .fullscreen-btn { display: none; }
+        .page-counter {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-width: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+    <!-- Palette: Brilliant Blues -->
+    <!-- NEITHER Mermaid JS NOR SVG were used in this output. -->
+
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Presentation -->
+        <div class="slide active">
+            <div class="card text-center border-2 border-[#0077FF] bg-gradient-to-br from-white to-slate-50">
+                <img src="https://unicaribe.edu.do/wp-content/uploads/2024/08/UNICARIBE.png" alt="Logo Unicaribe" class="h-20 mx-auto mb-8 animate-zoomIn" onerror="this.style.display='none'">
+                <p class="text-xl font-semibold text-slate-600 animate-slideInUp delay-100 opacity-0">Trabajo Final:</p>
+                <h1 class="text-3xl md:text-4xl font-black text-slate-800 mt-2 animate-slideInUp delay-200 opacity-0">Seguridad Informática y Cibernética en la Ética Tecnológica</h1>
+                
+                <div class="my-6 border-t border-slate-200 animate-zoomIn delay-300 opacity-0"></div>
+
+                <div class="grid grid-cols-2 gap-4 text-left mx-auto max-w-2xl animate-slideInUp delay-400 opacity-0">
+                    <div>
+                        <p class="font-bold text-slate-700">Asignatura:</p>
+                        <p class="text-slate-600">Ética en Tecnología</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-700">Profesora:</p>
+                        <p class="text-slate-600">Ondina Altagracia Ortega Guzmán</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 border-t border-slate-200 pt-6 animate-slideInUp delay-500 opacity-0">
+                    <p class="font-bold text-xl text-[#0077FF]">Grupo 9</p>
+                    <div class="mt-4 space-y-1 text-sm text-slate-500">
+                        <p>Jagreylin Oreana Ramírez Peguero - A00154403</p>
+                        <p>William Adolfo Javier Jiménez - A00155943</p>
+                        <p>Jehoamy Corniel De Jesús</p>
+                    </div>
+                </div>
+                <div class="mt-8 text-sm text-slate-400 animate-slideInUp delay-500 opacity-0">
+                    <p>Santo Domingo, República Dominicana</p>
+                    <p>26 de agosto, 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide">
+            <div class="card text-center">
+                <h2 class="text-4xl font-bold text-slate-600 mb-8 animate-slideInUp opacity-0">Introducción</h2>
+                <div class="grid md:grid-cols-3 items-center">
+                    <div class="md:col-span-2 text-left">
+                        <h3 class="text-5xl font-bold text-[#004AAD] animate-slideInUp delay-100 opacity-0">¿Por qué es crucial esta conversación?</h3>
+                        <p class="mt-6 text-xl text-slate-600 max-w-2xl animate-slideInUp delay-200 opacity-0">En una era donde nuestra vida depende de la tecnología, la confianza es el activo más valioso. La ética en la ciberseguridad no es un lujo, sino la base sobre la cual construimos un futuro digital inclusivo y seguro.</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-9xl animate-zoomIn delay-300 opacity-0">💬</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Concepts -->
+        <div class="slide">
+            <div class="card">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Definición de Seguridad Informática y Cibernética.</div>
+                <div class="grid md:grid-cols-2 gap-12 items-center mt-16">
+                    <div class="text-center md:text-left animate-slideInUp opacity-0">
+                        <h2 class="text-4xl font-bold text-[#004AAD]">Dos Caras de la Misma Moneda</h2>
+                        <p class="mt-4 text-slate-600">La seguridad tiene dos dimensiones clave que, aunque relacionadas, operan a diferentes escalas.</p>
+                        <div class="mt-8 space-y-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#0077FF]">Seguridad Informática (Lo Local)</h3>
+                                <p class="text-slate-500 mt-1">Es la seguridad de tu casa. Protege sistemas y datos a nivel local (PC, archivos) con antivirus y contraseñas.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#00BFFF]">Ciberseguridad (Lo Global)</h3>
+                                <p class="text-slate-500 mt-1">Es la seguridad de la ciudad. Defiende el entorno interconectado (redes, infraestructuras críticas, bancos).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center items-center h-96 animate-zoomIn delay-200 opacity-0">
+                        <div class="relative flex justify-center items-center w-80 h-80 bg-[#BEE8FF] rounded-full border-8 border-[#89D5FF]">
+                            <span class="font-bold text-2xl text-[#004AAD]">Ciberseguridad</span>
+                            <div class="absolute flex justify-center items-center w-48 h-48 bg-white rounded-full border-8 border-[#00BFFF]">
+                                <span class="font-bold text-xl text-[#0077FF]">Informática</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Importance of Ethics -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Importancia de la ética en la tecnología.</div>
+                <div class="mt-16 grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center animate-zoomIn opacity-0">
+                        <span class="text-9xl">🧠</span>
+                    </div>
+                    <div class="text-left animate-slideInUp delay-100 opacity-0">
+                        <h3 class="text-5xl font-bold text-[#004AAD]">El Factor Humano: Más Allá del Código</h3>
+                        <p class="mt-6 text-xl text-slate-600">La tecnología es una herramienta poderosa, pero es neutral. Son las decisiones humanas las que determinan si se usa para construir o para destruir. Una base ética sólida garantiza que la innovación sirva al bienestar común.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Relationship -->
+        <div class="slide">
+            <div class="card text-center">
+                 <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Relación entre ética, información y ciberseguridad.</div>
+                 <div class="mt-16">
+                    <h3 class="text-5xl font-bold text-[#004AAD] animate-slideInUp opacity-0">El Círculo de la Confianza Digital</h3>
+                    <div class="flex justify-center items-center space-x-8 mt-12">
+                        <div class="text-center animate-zoomIn delay-100 opacity-0">
+                            <div class="p-6 bg-[#0077FF] text-white rounded-full w-32 h-32 flex items-center justify-center font-bold text-2xl">Ética</div>
+                            <p class="mt-4 font-semibold">Define el "Porqué"</p>
+                        </div>
+                        <div class="text-4xl font-thin text-slate-400 animate-zoomIn delay-200 opacity-0">→</div>
+                        <div class="text-center animate-zoomIn delay-300 opacity-0">
+                            <div class="p-6 bg-[#00BFFF] text-[#004AAD] rounded-full w-32 h-32 flex items-center justify-center font-bold text-2xl">Información</div>
+                             <p class="mt-4 font-semibold">Es el "Qué"</p>
+                        </div>
+                        <div class="text-4xl font-thin text-slate-400 animate-zoomIn delay-400 opacity-0">→</div>
+                        <div class="text-center animate-zoomIn delay-500 opacity-0">
+                            <div class="p-6 bg-[#89D5FF] text-[#004AAD] rounded-full w-32 h-32 flex items-center justify-center font-bold text-2xl">Ciberseguridad</div>
+                             <p class="mt-4 font-semibold">Es el "Cómo"</p>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Risks Chart -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Breve panorama de riesgos y amenazas en el mundo digital.</div>
+                <div class="mt-16 grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-left animate-slideInUp opacity-0">
+                        <h3 class="text-5xl font-bold text-[#004AAD]">El Panorama de Riesgos Digitales</h3>
+                        <p class="mt-4 text-slate-600 max-w-md">Las amenazas son variadas y constantes. Conocerlas es el primer paso para una defensa efectiva. El siguiente gráfico muestra la frecuencia relativa de los ataques más comunes.</p>
+                    </div>
+                    <div class="chart-container h-[50vh] animate-zoomIn delay-200 opacity-0">
+                        <canvas id="threatsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: CIA Triad -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Confidencialidad, integridad y disponibilidad de la información.</div>
+                <div class="mt-16">
+                    <h2 class="text-4xl font-bold text-[#004AAD] animate-slideInUp opacity-0">Los 3 Pilares de la Confianza Digital</h2>
+                    <p class="mt-4 text-slate-600 max-w-3xl mx-auto animate-slideInUp delay-100 opacity-0">La protección de la información se sostiene sobre tres principios éticos fundamentales, conocidos como la Triada de la Seguridad o CIA.</p>
+                    <div class="grid md:grid-cols-3 gap-8 mt-12">
+                        <div class="p-6 bg-slate-50 rounded-2xl animate-zoomIn delay-200 opacity-0">
+                            <div class="mx-auto w-20 h-20 rounded-full bg-[#BEE8FF] flex items-center justify-center font-black text-3xl text-[#0077FF]">C</div>
+                            <h3 class="mt-4 text-2xl font-bold text-[#0077FF] leading-tight">
+                                <span class="block text-base font-bold text-[#004AAD] mb-1">Confidentiality</span>
+                                Confidencialidad
+                            </h3>
+                            <p class="mt-2 text-slate-500">Asegura que la información solo sea accesible para personas autorizadas.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl animate-zoomIn delay-300 opacity-0">
+                             <div class="mx-auto w-20 h-20 rounded-full bg-[#BEE8FF] flex items-center justify-center font-black text-3xl text-[#0077FF]">I</div>
+                            <h3 class="mt-4 text-2xl font-bold text-[#0077FF] leading-tight">
+                                <span class="block text-base font-bold text-[#004AAD] mb-1">Integrity</span>
+                                Integridad
+                            </h3>
+                            <p class="mt-2 text-slate-500">Garantiza que la información es correcta y no ha sido alterada de forma no autorizada.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl animate-zoomIn delay-400 opacity-0">
+                             <div class="mx-auto w-20 h-20 rounded-full bg-[#BEE8FF] flex items-center justify-center font-black text-3xl text-[#0077FF]">A</div>
+                            <h3 class="mt-4 text-2xl font-bold text-[#0077FF] leading-tight">
+                                <span class="block text-base font-bold text-[#004AAD] mb-1">Availability</span>
+                                Disponibilidad
+                            </h3>
+                            <p class="mt-2 text-slate-500">Asegura que los sistemas y datos estén operativos y accesibles cuando se necesiten.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Ethical Responsibility -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Responsabilidad en el manejo de datos personales y sensibles.</div>
+                <div class="mt-16">
+                    <h2 class="text-4xl font-bold text-[#004AAD] animate-slideInUp opacity-0">Responsabilidad Ética y Buenas Prácticas</h2>
+                    <p class="mt-4 text-slate-600 max-w-3xl mx-auto animate-slideInUp delay-100 opacity-0">Más allá de la tecnología, la ética se manifiesta en las políticas y la cultura de una organización.</p>
+                    <div class="mt-12 grid md:grid-cols-2 gap-8 text-left">
+                        <div class="p-6 bg-slate-50 rounded-xl flex items-start space-x-4 animate-zoomIn delay-200 opacity-0">
+                            <span class="text-4xl">📄</span>
+                            <div>
+                                <h3 class="font-bold text-xl text-[#0077FF]">Manejo de Datos Personales</h3>
+                                <p class="text-slate-500 mt-2">Obtener consentimiento claro, ser transparente sobre el uso de los datos y garantizar el derecho al olvido son deberes morales.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-xl flex items-start space-x-4 animate-zoomIn delay-300 opacity-0">
+                            <span class="text-4xl">📜</span>
+                            <div>
+                                <h3 class="font-bold text-xl text-[#0077FF]">Políticas Claras</h3>
+                                <p class="text-slate-500 mt-2">Establecer normas internas sobre seguridad, acceso y respuesta a incidentes crea un marco de actuación predecible y justo.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-xl flex items-start space-x-4 animate-zoomIn delay-400 opacity-0">
+                            <span class="text-4xl">🎓</span>
+                            <div>
+                                <h3 class="font-bold text-xl text-[#0077FF]">Capacitación Continua</h3>
+                                <p class="text-slate-500 mt-2">El eslabón humano es crucial. Educar a los empleados sobre riesgos y buenas prácticas es una inversión ética fundamental.</p>
+                            </div>
+                        </div>
+                         <div class="p-6 bg-slate-50 rounded-xl flex items-start space-x-4 animate-zoomIn delay-500 opacity-0">
+                            <span class="text-4xl">✅</span>
+                            <div>
+                                <h3 class="font-bold text-xl text-[#0077FF]">Rendición de Cuentas</h3>
+                                <p class="text-slate-500 mt-2">Asumir la responsabilidad por las fallas, comunicarlas de manera transparente y tomar medidas correctivas es esencial.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Good Practices -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Ejemplos de buenas prácticas en empresas e instituciones.</div>
+                <div class="mt-16">
+                    <h2 class="text-4xl font-bold text-[#004AAD] animate-slideInUp opacity-0">La Ética en Acción: Buenas Prácticas</h2>
+                    <p class="mt-4 text-slate-600 max-w-3xl mx-auto animate-slideInUp delay-100 opacity-0">Las organizaciones éticas adoptan marcos de trabajo reconocidos para guiar sus esfuerzos en ciberseguridad.</p>
+                    <div class="mt-12 grid md:grid-cols-3 gap-8 text-left">
+                        <div class="p-6 bg-slate-50 rounded-xl flex items-start space-x-4 animate-zoomIn delay-200 opacity-0">
+                            <span class="text-4xl">🛡️</span>
+                            <div>
+                                <h3 class="font-bold text-xl text-[#0077FF]">ISO/IEC 27001</h3>
+                                <p class="text-slate-500 mt-2">Implementan un Sistema de Gestión de Seguridad de la Información (SGSI) formal para gestionar riesgos de manera sistemática.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-xl flex items-start space-x-4 animate-zoomIn delay-300 opacity-0">
+                            <span class="text-4xl">🏛️</span>
+                            <div>
+                                <h3 class="font-bold text-xl text-[#0077FF]">NIST Cybersecurity Framework</h3>
+                                <p class="text-slate-500 mt-2">Utilizan este marco para identificar, proteger, detectar, responder y recuperarse de amenazas.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-xl flex items-start space-x-4 animate-zoomIn delay-400 opacity-0">
+                            <span class="text-4xl">🕸️</span>
+                            <div>
+                                <h3 class="font-bold text-xl text-[#0077FF]">OWASP Top 10</h3>
+                                <p class="text-slate-500 mt-2">Realizan auditorías basadas en las vulnerabilidades más críticas para aplicaciones web.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Risk Consequences -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Consecuencias de no respetar los principios éticos.</div>
+                <div class="mt-16">
+                    <h2 class="text-4xl font-bold text-[#004AAD] animate-slideInUp opacity-0">Consecuencias de No Respetar la Ética</h2>
+                    <p class="mt-4 text-slate-600 max-w-3xl mx-auto animate-slideInUp delay-100 opacity-0">Las brechas de seguridad y la falta de ética tienen un impacto real y devastador que va más allá de lo técnico.</p>
+                    <div class="grid md:grid-cols-3 gap-8 mt-12 text-center">
+                        <div class="p-6 bg-slate-50 rounded-2xl animate-zoomIn delay-200 opacity-0">
+                            <p class="text-7xl">💔</p>
+                            <p class="text-6xl font-black text-[#0077FF]">60%</p>
+                            <h3 class="mt-2 text-xl font-bold">Pérdida de Confianza</h3>
+                            <p class="text-slate-500">De los consumidores afirman que dejarían de hacer negocios con una empresa tras una brecha de datos.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl animate-zoomIn delay-300 opacity-0">
+                            <p class="text-7xl">💰</p>
+                            <p class="text-6xl font-black text-[#0077FF]">$4.3M</p>
+                            <h3 class="mt-2 text-xl font-bold">Impacto Financiero</h3>
+                            <p class="text-slate-500">Es el costo promedio de una violación de datos para una empresa a nivel global.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl animate-zoomIn delay-400 opacity-0">
+                            <p class="text-7xl">⏳</p>
+                            <p class="text-6xl font-black text-[#0077FF]">200+</p>
+                            <h3 class="mt-2 text-xl font-bold">Interrupción Operativa</h3>
+                            <p class="text-slate-500">Son los días promedio que tarda una organización en identificar y contener una amenaza.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Hacking -->
+        <div class="slide">
+            <div class="card text-center">
+                 <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD] text-right">
+                    <p>Ética del hacking y ciberseguridad preventiva.</p>
+                    <p>Rol del hacker ético en la prevención de ataques.</p>
+                 </div>
+                <div class="mt-24">
+                    <h2 class="text-4xl font-bold text-[#004AAD] animate-slideInUp opacity-0">Hacking: ¿Héroe o Villano?</h2>
+                    <p class="mt-4 text-slate-600 max-w-3xl mx-auto animate-slideInUp delay-100 opacity-0">La diferencia fundamental no radica en el conocimiento, sino en la ética, la intención y la autorización.</p>
+                    <div class="grid md:grid-cols-2 gap-8 mt-12">
+                        <div class="p-8 rounded-2xl border-4 border-green-300 bg-green-50 animate-zoomIn delay-200 opacity-0">
+                            <h3 class="text-3xl font-bold text-green-800">✓ Hacking Ético (White Hat)</h3>
+                            <ul class="mt-4 space-y-3 text-green-700 text-lg">
+                                <li><strong>Intención:</strong> Proteger y fortalecer.</li>
+                                <li><strong>Autorización:</strong> Con permiso explícito.</li>
+                            </ul>
+                        </div>
+                         <div class="p-8 rounded-2xl border-4 border-red-300 bg-red-50 animate-zoomIn delay-300 opacity-0">
+                            <h3 class="text-3xl font-bold text-red-800">✗ Ciberataque (Black Hat)</h3>
+                            <ul class="mt-4 space-y-3 text-red-700 text-lg">
+                                <li><strong>Intención:</strong> Dañar, robar o interrumpir.</li>
+                                <li><strong>Autorización:</strong> Sin permiso, violando la ley.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Proactive Defense -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Estrategias de ciberseguridad preventiva.</div>
+                <div class="mt-16">
+                    <h2 class="text-4xl font-bold text-[#004AAD] animate-slideInUp opacity-0">La Mejor Defensa es Proactiva</h2>
+                    <p class="mt-4 text-slate-600 max-w-3xl mx-auto animate-slideInUp delay-100 opacity-0">En lugar de solo reaccionar a los ataques, la ciberseguridad moderna se centra en construir muros inteligentes y una cultura de prevención.</p>
+                    <div class="mt-12 grid md:grid-cols-3 gap-8">
+                        <div class="p-6 bg-slate-50 rounded-2xl text-center animate-zoomIn delay-200 opacity-0">
+                            <div class="flex justify-center mb-4">
+                                <span class="text-5xl">🛡️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#0077FF]">Autenticación Multifactor (MFA)</h3>
+                            <p class="text-slate-500 mt-2">Una capa extra de seguridad que va más allá de la contraseña, verificando tu identidad a través de un segundo dispositivo.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl text-center animate-zoomIn delay-300 opacity-0">
+                             <div class="flex justify-center mb-4">
+                                <span class="text-5xl">🔍</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#0077FF]">Arquitectura "Zero Trust"</h3>
+                            <p class="text-slate-500 mt-2">El principio de "nunca confíes, siempre verifica". Ningún usuario o dispositivo es confiable por defecto.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl text-center animate-zoomIn delay-400 opacity-0">
+                             <div class="flex justify-center mb-4">
+                                <span class="text-5xl">🕵️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#0077FF]">Auditorías y Hacking Ético</h3>
+                            <p class="text-slate-500 mt-2">Contratar expertos para que intenten "romper" tus sistemas de forma controlada es la mejor manera de encontrar debilidades.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Social Impact -->
+        <div class="slide">
+            <div class="card text-center">
+                <div class="absolute top-10 right-10 text-lg font-semibold text-[#004AAD]">Impacto social y ético de promover un entorno digital seguro.</div>
+                <div class="mt-16">
+                    <h2 class="text-4xl font-bold text-[#004AAD] animate-slideInUp opacity-0">Construyendo una Sociedad Digital Más Justa</h2>
+                    <p class="mt-4 text-slate-600 max-w-3xl mx-auto animate-slideInUp delay-100 opacity-0">Un entorno digital seguro trasciende la tecnología; fortalece el tejido social y promueve la equidad.</p>
+                    <div class="mt-12 grid md:grid-cols-3 gap-8">
+                        <div class="p-6 bg-slate-50 rounded-2xl text-center animate-zoomIn delay-200 opacity-0">
+                             <div class="flex justify-center mb-4">
+                                <span class="text-5xl">⚖️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#0077FF]">Protección de Derechos</h3>
+                            <p class="text-slate-500 mt-2">Garantiza la privacidad y la libertad de expresión, protegiendo a los ciudadanos de la vigilancia y la manipulación.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl text-center animate-zoomIn delay-300 opacity-0">
+                             <div class="flex justify-center mb-4">
+                                <span class="text-5xl">🌍</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#0077FF]">Inclusión y Equidad</h3>
+                            <p class="text-slate-500 mt-2">Un entorno seguro permite que grupos vulnerables participen en la vida digital sin miedo a abusos o discriminación.</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-2xl text-center animate-zoomIn delay-400 opacity-0">
+                             <div class="flex justify-center mb-4">
+                                <span class="text-5xl">💡</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#0077FF]">Fomento a la Innovación</h3>
+                            <p class="text-slate-500 mt-2">La confianza es la base del comercio electrónico, la telemedicina y la educación en línea. Sin seguridad, el progreso se frena.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Conclusion -->
+        <div class="slide">
+             <div class="card text-center">
+                <h2 class="text-4xl font-bold text-slate-600 mb-8 animate-slideInUp opacity-0">Conclusión</h2>
+                <div class="grid md:grid-cols-3 items-center">
+                    <div class="md:col-span-2 text-left">
+                        <h3 class="text-5xl font-bold text-slate-900 animate-slideInUp delay-100 opacity-0">Un Compromiso Moral <span class="text-[#0077FF]">Compartido</span></h3>
+                        <p class="mt-6 text-xl text-slate-600 max-w-2xl animate-slideInUp delay-200 opacity-0">La prevención activa, la educación continua y un fuerte sentido de la responsabilidad son más efectivos que cualquier software. La verdadera seguridad reside en el equilibrio entre la tecnología avanzada y los valores humanos fundamentales.</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-9xl animate-zoomIn delay-300 opacity-0">🤝</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 15: Thank You -->
+        <div class="slide">
+            <div class="text-center">
+                <h2 class="text-6xl font-black text-[#004AAD] animate-slideInUp opacity-0">Gracias por su Atención.</h2>
+                <div class="mt-12 animate-slideInUp delay-100 opacity-0">
+                    <p class="font-bold text-2xl text-[#0077FF]">Grupo #9</p>
+                    <div class="mt-4 space-y-2 text-xl text-slate-600">
+                        <p>Jagreylin Oreana Ramírez Peguero</p>
+                        <p>William Adolfo Javier Jiménez</p>
+                        <p>Jehoamy Corniel De Jesús</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="fullscreen-btn" class="nav-btn fullscreen-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m4.5 4.5h-4.5m4.5 0v4.5m0-4.5L15 15" /></svg>
+    </button>
+    <div class="navigation-wrapper">
+        <button id="home-btn" class="nav-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h7.5" /></svg>
+        </button>
+        <div class="navigation">
+            <button id="prev-btn" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+            </button>
+            <span id="page-counter" class="page-counter"></span>
+            <button id="next-btn" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const pageCounter = document.getElementById('page-counter');
+            const homeBtn = document.getElementById('home-btn');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = index;
+                slides[currentSlide].classList.add('active');
+                updateControls();
+            }
+
+            function updateControls() {
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === slides.length - 1;
+                pageCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            function next() {
+                if (currentSlide < slides.length - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            }
+
+            function prev() {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            }
+
+            homeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showSlide(0);
+            });
+
+            prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+            nextBtn.addEventListener('click', (e) => { e.stopPropagation(); next(); });
+            
+            slides.forEach((slide, index) => {
+                slide.addEventListener('click', next);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
+                    next();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prev();
+                }
+            });
+
+            fullscreenBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                try {
+                    if (!document.fullscreenElement) {
+                        document.documentElement.requestFullscreen();
+                    } else {
+                        if (document.exitFullscreen) {
+                            document.exitFullscreen();
+                        }
+                    }
+                } catch (err) {
+                    console.warn("La función de pantalla completa no está disponible en este entorno.");
+                }
+            });
+
+            showSlide(0);
+
+            function wrapLabels(label, maxWidth) {
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + ' ' + words[i]).length > maxWidth) {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    } else {
+                        currentLine += ' ' + words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+            
+            const threatsData = {
+                labels: [
+                    'Phishing y Estafas', 
+                    'Malware y Ransomware', 
+                    'Ataques de Denegación de Servicio (DDoS)', 
+                    'Robo de Identidad y Credenciales'
+                ].map(label => wrapLabels(label, 16)),
+                datasets: [{
+                    label: 'Frecuencia Relativa de Amenazas',
+                    data: [85, 65, 40, 75],
+                    backgroundColor: ['#00BFFF', '#89D5FF', '#BEE8FF', '#0077FF'],
+                    borderColor: '#004AAD',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                }]
+            };
+
+            const threatsConfig = {
+                type: 'bar',
+                data: threatsData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const threatsChartCtx = document.getElementById('threatsChart').getContext('2d');
+            if(threatsChartCtx) {
+                new Chart(threatsChartCtx, threatsConfig);
+            }
+        });
+    </script>
+
+</body>
+</html>
